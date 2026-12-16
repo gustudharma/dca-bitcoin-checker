@@ -149,14 +149,14 @@
   .speed-seg{min-width:196px}
   .speed-seg button{min-height:38px;font-size:13px}
   .end-label{position:absolute;transform:translateY(-50%);pointer-events:none;z-index:4;
-    display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1.5px solid var(--c,#999);
-    border-radius:999px;padding:3px 10px 3px 8px;font-size:12.5px;font-weight:700;white-space:nowrap;
-    box-shadow:var(--shadow);max-width:190px}
+    display:inline-flex;align-items:flex-start;gap:6px;background:var(--panel);border:1.5px solid var(--c,#999);
+    border-radius:12px;padding:5px 10px 6px 8px;font-size:12.5px;font-weight:700;
+    box-shadow:var(--shadow);max-width:240px}
   .end-label.lump{border-style:dashed}
-  .end-label .dot{width:9px;height:9px;border-radius:50%;background:var(--c,#999);flex:none}
-  .end-label .val{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600}
-  .end-label .nm{overflow:hidden;text-overflow:ellipsis}
-  .end-label .txt{display:inline-flex;align-items:center;gap:6px;min-width:0}
+  .end-label .dot{width:9px;height:9px;border-radius:50%;background:var(--c,#999);flex:none;margin-top:4px}
+  .end-label .val{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;font-size:13.5px;white-space:nowrap}
+  .end-label .nm{white-space:normal;overflow-wrap:break-word}
+  .end-label .txt{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.3;min-width:0}
   .focus-head{display:none}
   #chartCard.focus-mode{position:fixed;inset:0;z-index:60;border-radius:0;border:0;overflow:auto;
     background:var(--bg);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -164,7 +164,8 @@
   #chartCard.focus-mode .focus-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:6px}
   #chartCard.focus-mode .focus-head img{height:44px;width:auto}
   #chartCard.focus-mode .anim-date{font-size:clamp(30px,5vw,52px)}
-  #chartCard.focus-mode .end-label{font-size:14px;padding:5px 12px 5px 9px}
+  #chartCard.focus-mode .end-label{font-size:13px;padding:6px 12px 7px 9px}
+  #chartCard.focus-mode .end-label .val{font-size:15.5px}
   #chartCard.focus-mode h2{font-size:clamp(19px,2.6vw,27px)!important}
   #chartCard.focus-mode #chartSub,#chartCard.focus-mode .chart-tools,
   #chartCard.focus-mode .legend,#chartCard.focus-mode .lump-hint,
@@ -173,9 +174,11 @@
     .anim-bar{gap:8px}
     .anim-date{order:-1;width:100%}
     .speed-seg{min-width:0;flex:1 1 180px}
-    .end-label{font-size:11.5px;max-width:132px;padding:3px 9px 3px 7px;border-radius:12px}
-    .end-label .txt{flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}
+    .end-label{font-size:11px;max-width:176px;padding:4px 9px 5px 7px}
+    .end-label .txt{line-height:1.25}
     .end-label .val{font-size:12.5px}
+    #chartCard.focus-mode .end-label{font-size:11.5px;padding:5px 10px 6px 8px}
+    #chartCard.focus-mode .end-label .val{font-size:13.5px}
     #chartCard.focus-mode .focus-head img{height:36px}
   }
   @media print{.anim-bar,.chart-tools{display:none}}
@@ -1263,9 +1266,27 @@ function renderChart(){
   if(!lastResults.length){ legend.innerHTML=""; labelsHost.innerHTML=""; updateAnimReadout(todayDay(),null); return; }
   var focus=$("chartCard").classList.contains("focus-mode");
   var W=box.clientWidth||800;
-  var H=focus? Math.max(300,Math.min(920,window.innerHeight-(W<680?370:300))) : (W<560?(anim.engaged?400:270):350);
+  var H=focus? Math.max(300,Math.min(920,window.innerHeight-(W<680?370:300))) : (anim.engaged?400:(W<560?270:350));
   var labelsActive=anim.engaged;
-  var mL=68,mR=labelsActive?(W<560?134:190):12,mT=14,mB=28, iw=Math.max(80,W-mL-mR), ih=H-mT-mB;
+  /* Right gutter sized to the longest series name (plus the widest compact
+     value), so the two-line end labels always show the full name. Names do
+     not change during the animation, so the plot width stays stable. */
+  var labelW=0;
+  if(labelsActive){
+    var nmPx=W<560?(focus?11.5:11):(focus?13:12.5);
+    var valPx=W<560?(focus?13.5:12.5):(focus?15.5:13.5);
+    var meas=renderChart._meas||(renderChart._meas=document.createElement("canvas").getContext("2d"));
+    meas.font="700 "+nmPx+"px 'Plus Jakarta Sans',sans-serif";
+    var longest=meas.measureText(t("invested")).width;
+    lastResults.forEach(function(x){
+      var w=meas.measureText(assetLabel(x.asset).split(" \u00b7 ")[0]+" "+t("lumpSum")).width;
+      if(w>longest) longest=w;
+    });
+    meas.font="600 "+valPx+"px 'IBM Plex Mono',monospace";
+    longest=Math.max(longest,meas.measureText("-Rp999,9 jt").width);
+    labelW=Math.min(Math.ceil(longest)+40,W<560?176:240);
+  }
+  var mL=68,mR=labelsActive?labelW+12:12,mT=14,mB=28, iw=Math.max(80,W-mL-mR), ih=H-mT-mB;
   var xMin=Infinity,xMax=-Infinity,yMax=0,yMinPos=Infinity;
   lastResults.forEach(function(x){
     x.result.timeline.forEach(function(tp){
@@ -1413,7 +1434,9 @@ function renderChart(){
     var iv=interpAt(invSrc.result.timeline,cutoff,"invested");
     items.push({y:Y(iv),color:"#8a8271",lump:true,label:t("invested"),val:fmtMoneyCompact(iv,ui.base)});
     items.sort(function(a,b){return a.y-b.y;});
-    var gap=W<560?48:(focus?34:29), top=mT+12, bottom=mT+ih-4;
+    var gap=W<560?(focus?47:45):(focus?53:48);
+    var half=gap/2, top=mT+half, bottom=mT+ih-half;
+    if(items.length>1) gap=Math.min(gap,(bottom-top)/(items.length-1));
     for(var i2=0;i2<items.length;i2++){
       items[i2].y=Math.max(items[i2].y,top);
       if(i2>0) items[i2].y=Math.max(items[i2].y,items[i2-1].y+gap);
@@ -1421,9 +1444,9 @@ function renderChart(){
     for(var i3=items.length-1;i3>=0;i3--){
       items[i3].y=Math.min(items[i3].y,bottom-(items.length-1-i3)*gap);
     }
-    var leftPx=Math.min(X(cutoff)+11,W-(W<560?128:184));
+    var leftPx=Math.min(X(cutoff)+11,W-labelW);
     labelsHost.innerHTML=items.map(function(it){
-      return "<span class=\"end-label"+(it.lump?" lump":"")+"\" style=\"--c:"+it.color+";left:"+leftPx.toFixed(0)+"px;top:"+it.y.toFixed(0)+"px\">"
+      return "<span class=\"end-label"+(it.lump?" lump":"")+"\" style=\"--c:"+it.color+";left:"+leftPx.toFixed(0)+"px;top:"+it.y.toFixed(0)+"px;max-width:"+labelW+"px\">"
         +"<span class=\"dot\"></span><span class=\"txt\"><span class=\"nm\">"+esc(it.label)+"</span><span class=\"val\">"+esc(it.val)+"</span></span></span>";
     }).join("");
   } else {
@@ -2002,6 +2025,7 @@ function addCustomTicker(){
   bindControls();
   freqVisibility();
   applyLang(LANG);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ renderChart(); });
   liveFetchSelected();
 })();
 </script>
