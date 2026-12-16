@@ -3,27 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#FFC800" />
 <meta name="description" content="Simulasi DCA Bitcoin sejak 2010 dengan frekuensi fleksibel, perbandingan emas, indeks negara, saham, dan crypto lain, plus simulasi penarikan retirement ala SWF." />
-<link rel="icon" href="data:," />
-<title>DCA Bitcoin Checker</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIiByeD0iMTEwIiBmaWxsPSIjRkZDODAwIiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iMTIiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2LDI1Nikgcm90YXRlKDEyKSBzY2FsZSgwLjE3NTYzLC0wLjE3NTYzKSB0cmFuc2xhdGUoLTg1Ni41LC02OTkuNSkiPjxwYXRoIGQ9Ik05NDUgMTQwOUg5NzJRMTIzMCAxNDA5IDEzNjIuNSAxMzE5LjVRMTQ5NSAxMjMwIDE0OTUgMTA1NVExNDk1IDkzNSAxNDI4LjUgODUyLjVRMTM2MiA3NzAgMTIyNiA3NDFRMTM5NyA3MjEgMTQ4Ni41IDYzMy41UTE1NzYgNTQ2IDE1NzYgNDAyUTE1NzYgMjEwIDE0MzIuMCAxMDUuMFExMjg4IDAgMTAzMiAwSDk0OFYtMjQwSDc1MFYwSDYyNlYtMjQwSDQxOVYwSDEzN1YyMDdIMzI3VjEyMTZIMTM3VjE0MDlINDE2VjE2MzlINjE5VjE0MDlINzQzVjE2MzlIOTQ1Wk0xMTk4IDEwMTVRMTE5OCAxMTEwIDExMzcuNSAxMTUwLjBRMTA3NyAxMTkwIDk1OCAxMTkwSDYyMlY4NDFIOTYwUTEwODUgODQxIDExNDEuNSA4ODQuNVExMTk4IDkyOCAxMTk4IDEwMTVaTTEyODAgNDI1UTEyODAgNjIzIDk5NiA2MjNINjIyVjIxOUgxMDA3UTExNDkgMjE5IDEyMTQuNSAyNzAuNVExMjgwIDMyMiAxMjgwIDQyNVoiIGZpbGw9IiMxMTExMTEiLz48L2c+Cjwvc3ZnPg==" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<title>DCA Bitcoin Checker · Plan Bali</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#f4f6f8; --panel:#ffffff; --panel2:#eef1f4; --ink:#10161d; --muted:#5b6875;
-    --line:#dde3e9; --accent:#e8830c; --accent-ink:#9a5600; --accent-soft:#fdf0dd;
+    --bg:#f8f2e2; --panel:#fffdf6; --panel2:#f3ead3; --ink:#111111; --muted:#5f5947;
+    --line:#e2d5b8; --accent:#ffc800; --accent-ink:#111111; --accent-soft:#ffedb3;
     --good:#0e7a4d; --good-soft:#e2f4ea; --bad:#c22727; --bad-soft:#fbe7e7;
-    --warn:#9a6a00; --warn-soft:#fdf3d7; --chip:#eef1f4; --shadow:0 1px 2px rgba(16,22,29,.06),0 8px 24px rgba(16,22,29,.06);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0b0f14; --panel:#121922; --panel2:#18212d; --ink:#eef2f6; --muted:#93a2b1;
-      --line:#232f3d; --accent:#f7931a; --accent-ink:#ffb04d; --accent-soft:#2a1e0c;
-      --good:#3ecf8e; --good-soft:#0f2b1e; --bad:#ff7a7a; --bad-soft:#33161a;
-      --warn:#f5c451; --warn-soft:#2e260e; --chip:#18212d; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
-    }
+    --warn:#8a5f00; --warn-soft:#fdf3d7; --chip:#f3ead3; --shadow:0 1px 2px rgba(17,17,17,.05),0 8px 24px rgba(17,17,17,.07);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -32,18 +26,21 @@
     font-size:16px;line-height:1.55;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
   .wrap{max-width:1220px;margin:0 auto;padding:0 18px 64px}
-  a{color:var(--accent-ink)}
+  a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:3px}
+  ::selection{background:var(--accent);color:var(--ink)}
   button,input,select{font:inherit;color:inherit}
   button{cursor:pointer}
   .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 
   /* ---------- hero ---------- */
   .hero{padding:20px 0 8px}
-  .hero-top{display:flex;justify-content:flex-end;margin-bottom:16px}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+  .brand-logo{height:46px;width:auto;display:block}
+  @media (max-width:480px){.brand-logo{height:38px}}
   .lang-switch{width:132px;flex:none}
   .lang-switch button{min-height:38px;letter-spacing:.04em}
   .hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;margin:0 0 10px;font-weight:800;letter-spacing:-.02em;max-width:820px}
-  .hero h1 .hl{color:var(--accent)}
+  .hero h1 .hl{background:var(--accent);border:2px solid var(--ink);border-radius:12px;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:nowrap}
   .hero p.lead{margin:0;color:var(--muted);max-width:760px;font-size:17px}
   .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
   .pill{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);
@@ -60,8 +57,8 @@
   .card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
   .card .pad{padding:18px}
   .card h2{font-size:15px;margin:0 0 4px;font-weight:800;letter-spacing:.01em}
-  .card h2 .step{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;
-    background:var(--accent-soft);color:var(--accent-ink);font-size:12.5px;margin-right:8px;vertical-align:-4px}
+  .card h2 .step{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:7px;
+    background:var(--accent);color:var(--ink);border:1.5px solid var(--ink);font-size:12.5px;margin-right:8px;vertical-align:-5px}
   .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
   .group-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:14px 0 7px}
   .group-label:first-of-type{margin-top:4px}
@@ -77,7 +74,7 @@
   .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--panel2);border:1px solid var(--line);
     border-radius:12px;padding:4px;gap:4px}
   .seg button{min-width:0;min-height:40px;border:0;background:transparent;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted);padding:6px 4px}
-  .seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 
   .field{margin-top:12px}
   .field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
@@ -86,7 +83,7 @@
   .row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
   @media (max-width:420px){.row3{grid-template-columns:1fr 1fr}}
   .input{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:48px}
-  .input:focus-within{border-color:var(--accent);outline:2px solid var(--accent-soft)}
+  .input:focus-within{border-color:var(--ink);outline:3px solid var(--accent-soft)}
   .input .pre,.input .suf{color:var(--muted);font-weight:700;font-size:14px;flex:none}
   .input input{border:0;background:transparent;outline:none;width:100%;min-width:0;min-height:46px;font-weight:600;font-size:16px;padding:0}
   input[type="date"]{font-family:inherit}
@@ -97,8 +94,8 @@
   .switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
   .switch{position:relative;width:54px;height:32px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--panel2);padding:0}
   .switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:all .18s}
-  .switch[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
-  .switch[aria-checked="true"]::after{left:25px;background:#fff}
+  .switch[aria-checked="true"]{background:var(--accent);border-color:var(--ink)}
+  .switch[aria-checked="true"]::after{left:25px;background:var(--ink)}
   .check-row{display:flex;align-items:center;gap:11px;margin-top:14px;cursor:pointer;min-height:40px;font-weight:600;font-size:14.5px}
   .check-row input{width:21px;height:21px;accent-color:var(--accent);flex:none;margin:0}
   .hidden{display:none!important}
@@ -133,6 +130,55 @@
   .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:13px;font-weight:600}
   .legend span{display:inline-flex;align-items:center;gap:7px}
   .legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+  .legend i.dash{background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 11px);height:3px}
+  .legend i.dot{background:repeating-linear-gradient(90deg,var(--muted) 0 2px,transparent 2px 7px);height:3px}
+
+  /* ---------- chart animation / content mode ---------- */
+  .chart-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .anim-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;
+    background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .anim-btn{min-height:44px;min-width:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+  .anim-btn.play{background:var(--accent);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);min-width:118px;justify-content:center}
+  .anim-btn.play:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .anim-btn svg{width:16px;height:16px;flex:none}
+  .anim-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;
+    font-size:clamp(22px,3.4vw,34px);line-height:1.05;letter-spacing:-.01em;white-space:nowrap}
+  .anim-invested{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .anim-scrub{flex:1 1 180px;min-width:140px;accent-color:var(--ink);height:32px;cursor:pointer}
+  .speed-seg{min-width:196px}
+  .speed-seg button{min-height:38px;font-size:13px}
+  .end-label{position:absolute;transform:translateY(-50%);pointer-events:none;z-index:4;
+    display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1.5px solid var(--c,#999);
+    border-radius:999px;padding:3px 10px 3px 8px;font-size:12.5px;font-weight:700;white-space:nowrap;
+    box-shadow:var(--shadow);max-width:190px}
+  .end-label.lump{border-style:dashed}
+  .end-label .dot{width:9px;height:9px;border-radius:50%;background:var(--c,#999);flex:none}
+  .end-label .val{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600}
+  .end-label .nm{overflow:hidden;text-overflow:ellipsis}
+  .end-label .txt{display:inline-flex;align-items:center;gap:6px;min-width:0}
+  .focus-head{display:none}
+  #chartCard.focus-mode{position:fixed;inset:0;z-index:60;border-radius:0;border:0;overflow:auto;
+    background:var(--bg);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  #chartCard.focus-mode .pad{max-width:1400px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 24px}
+  #chartCard.focus-mode .focus-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:6px}
+  #chartCard.focus-mode .focus-head img{height:44px;width:auto}
+  #chartCard.focus-mode .anim-date{font-size:clamp(30px,5vw,52px)}
+  #chartCard.focus-mode .end-label{font-size:14px;padding:5px 12px 5px 9px}
+  #chartCard.focus-mode h2{font-size:clamp(19px,2.6vw,27px)!important}
+  #chartCard.focus-mode #chartSub,#chartCard.focus-mode .chart-tools,
+  #chartCard.focus-mode .legend,#chartCard.focus-mode .lump-hint,
+  #chartCard.focus-mode #focusToggle{display:none}
+  @media (max-width:680px){
+    .anim-bar{gap:8px}
+    .anim-date{order:-1;width:100%}
+    .speed-seg{min-width:0;flex:1 1 180px}
+    .end-label{font-size:11.5px;max-width:132px;padding:3px 9px 3px 7px;border-radius:12px}
+    .end-label .txt{flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}
+    .end-label .val{font-size:12.5px}
+    #chartCard.focus-mode .focus-head img{height:36px}
+  }
+  @media print{.anim-bar,.chart-tools{display:none}}
 
   /* retirement / yearly tables */
   .verdict{border-radius:12px;padding:13px 15px;font-size:15px;margin:12px 0 4px;background:var(--panel2);border:1px solid var(--line)}
@@ -158,7 +204,8 @@
   }
   .tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
   .btn{min-height:42px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:700;font-size:14px}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary{background:var(--accent);border:2px solid var(--ink);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  .btn.primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   .btn-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 
   /* SWF panel */
@@ -178,8 +225,9 @@
   .method ul{margin:8px 0;padding-left:20px}
   .method li{margin:5px 0}
   .disclaimer{border:1px solid var(--line);background:var(--warn-soft);color:var(--ink);border-radius:12px;padding:13px 15px;font-size:14px;margin-top:14px}
-  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
-  @media print{.controls,.btn-row,.quick,.hero-top{display:none}.layout{grid-template-columns:1fr}}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  footer img{height:36px;width:auto}
+  @media print{.controls,.btn-row,.quick,.lang-switch{display:none}.layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -187,6 +235,7 @@
 
   <header class="hero">
     <div class="hero-top">
+      <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NTQiIGhlaWdodD0iMTkwIiB2aWV3Qm94PSIwIDAgNzU0IDE5MCI+CjxyZWN0IHg9IjM5My43IiB5PSIyNiIgd2lkdGg9IjM2MC42IiBoZWlnaHQ9IjEzOCIgcng9IjM0IiBmaWxsPSIjRkZDODAwIiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAsMTMzLjYpIHNjYWxlKDAuMDU5NTcsLTAuMDU5NTcpIj48cGF0aCBkPSJNMTg4IDE0OTNIODI3UTExMTIgMTQ5MyAxMjY0LjUgMTM2Ni41UTE0MTcgMTI0MCAxNDE3IDEwMDZRMTQxNyA3NzEgMTI2NC41IDY0NC41UTExMTIgNTE4IDgyNyA1MThINTczVjBIMTg4Wk01NzMgMTIxNFY3OTdINzg2UTg5OCA3OTcgOTU5LjAgODUxLjVRMTAyMCA5MDYgMTAyMCAxMDA2UTEwMjAgMTEwNiA5NTkuMCAxMTYwLjBRODk4IDEyMTQgNzg2IDEyMTRaIiBmaWxsPSIjMTExMTExIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg5LjQsMTMzLjYpIHNjYWxlKDAuMDU5NTcsLTAuMDU5NTcpIj48cGF0aCBkPSJNMTg4IDE0OTNINTczVjI5MUgxMjQ5VjBIMTg4WiIgZmlsbD0iIzExMTExMSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjcuMiwxMzMuNikgc2NhbGUoMC4wNTk1NywtMC4wNTk1NykiPjxwYXRoIGQ9Ik0xMDk0IDI3Mkg0OTJMMzk3IDBIMTBMNTYzIDE0OTNIMTAyMkwxNTc1IDBIMTE4OFpNNTg4IDU0OUg5OTdMNzkzIDExNDNaIiBmaWxsPSIjMTExMTExIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2MS42LDEzMy42KSBzY2FsZSgwLjA1OTU3LC0wLjA1OTU3KSI+PHBhdGggZD0iTTE4OCAxNDkzSDYxOEwxMTYxIDQ2OVYxNDkzSDE1MjZWMEgxMDk2TDU1MyAxMDI0VjBIMTg4WiIgZmlsbD0iIzExMTExMSIvPjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI5LjcsMTMzLjYpIHNjYWxlKDAuMDU0ODQsLTAuMDU0ODQpIj48cGF0aCBkPSJNOTQ1IDE0MDlIOTcyUTEyMzAgMTQwOSAxMzYyLjUgMTMxOS41UTE0OTUgMTIzMCAxNDk1IDEwNTVRMTQ5NSA5MzUgMTQyOC41IDg1Mi41UTEzNjIgNzcwIDEyMjYgNzQxUTEzOTcgNzIxIDE0ODYuNSA2MzMuNVExNTc2IDU0NiAxNTc2IDQwMlExNTc2IDIxMCAxNDMyLjAgMTA1LjBRMTI4OCAwIDEwMzIgMEg5NDhWLTI0MEg3NTBWMEg2MjZWLTI0MEg0MTlWMEgxMzdWMjA3SDMyN1YxMjE2SDEzN1YxNDA5SDQxNlYxNjM5SDYxOVYxNDA5SDc0M1YxNjM5SDk0NVpNMTE5OCAxMDE1UTExOTggMTExMCAxMTM3LjUgMTE1MC4wUTEwNzcgMTE5MCA5NTggMTE5MEg2MjJWODQxSDk2MFExMDg1IDg0MSAxMTQxLjUgODg0LjVRMTE5OCA5MjggMTE5OCAxMDE1Wk0xMjgwIDQyNVExMjgwIDYyMyA5OTYgNjIzSDYyMlYyMTlIMTAwN1ExMTQ5IDIxOSAxMjE0LjUgMjcwLjVRMTI4MCAzMjIgMTI4MCA0MjVaIiBmaWxsPSIjMTExMTExIi8+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MjkuMiwxMzMuNikgc2NhbGUoMC4wNTE3NiwtMC4wNTE3NikiPjxwYXRoIGQ9Ik0xMDk0IDI3Mkg0OTJMMzk3IDBIMTBMNTYzIDE0OTNIMTAyMkwxNTc1IDBIMTE4OFpNNTg4IDU0OUg5OTdMNzkzIDExNDNaIiBmaWxsPSIjMTExMTExIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYxMS4yLDEzMy42KSBzY2FsZSgwLjA1MTc2LC0wLjA1MTc2KSI+PHBhdGggZD0iTTE4OCAxNDkzSDU3M1YyOTFIMTI0OVYwSDE4OFoiIGZpbGw9IiMxMTExMTEiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjc4LjgsMTMzLjYpIHNjYWxlKDAuMDUxNzYsLTAuMDUxNzYpIj48cGF0aCBkPSJNMTg4IDE0OTNINTczVjBIMTg4WiIgZmlsbD0iIzExMTExMSIvPjwvZz4KPC9zdmc+" alt="Plan Bali" width="754" height="190" />
       <div class="seg lang-switch" id="langSeg" role="group" aria-label="Bahasa / Language">
         <button type="button" data-lang="id" aria-pressed="true">ID</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -386,21 +435,47 @@
     <div class="results">
       <div class="result-cards" id="resultCards"></div>
 
-      <section class="card"><div class="pad">
+      <section class="card" id="chartCard"><div class="pad">
+        <div class="focus-head">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NTQiIGhlaWdodD0iMTkwIiB2aWV3Qm94PSIwIDAgNzU0IDE5MCI+CjxyZWN0IHg9IjM5My43IiB5PSIyNiIgd2lkdGg9IjM2MC42IiBoZWlnaHQ9IjEzOCIgcng9IjM0IiBmaWxsPSIjRkZDODAwIiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAsMTMzLjYpIHNjYWxlKDAuMDU5NTcsLTAuMDU5NTcpIj48cGF0aCBkPSJNMTg4IDE0OTNIODI3UTExMTIgMTQ5MyAxMjY0LjUgMTM2Ni41UTE0MTcgMTI0MCAxNDE3IDEwMDZRMTQxNyA3NzEgMTI2NC41IDY0NC41UTExMTIgNTE4IDgyNyA1MThINTczVjBIMTg4Wk01NzMgMTIxNFY3OTdINzg2UTg5OCA3OTcgOTU5LjAgODUxLjVRMTAyMCA5MDYgMTAyMCAxMDA2UTEwMjAgMTEwNiA5NTkuMCAxMTYwLjBRODk4IDEyMTQgNzg2IDEyMTRaIiBmaWxsPSIjMTExMTExIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg5LjQsMTMzLjYpIHNjYWxlKDAuMDU5NTcsLTAuMDU5NTcpIj48cGF0aCBkPSJNMTg4IDE0OTNINTczVjI5MUgxMjQ5VjBIMTg4WiIgZmlsbD0iIzExMTExMSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjcuMiwxMzMuNikgc2NhbGUoMC4wNTk1NywtMC4wNTk1NykiPjxwYXRoIGQ9Ik0xMDk0IDI3Mkg0OTJMMzk3IDBIMTBMNTYzIDE0OTNIMTAyMkwxNTc1IDBIMTE4OFpNNTg4IDU0OUg5OTdMNzkzIDExNDNaIiBmaWxsPSIjMTExMTExIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2MS42LDEzMy42KSBzY2FsZSgwLjA1OTU3LC0wLjA1OTU3KSI+PHBhdGggZD0iTTE4OCAxNDkzSDYxOEwxMTYxIDQ2OVYxNDkzSDE1MjZWMEgxMDk2TDU1MyAxMDI0VjBIMTg4WiIgZmlsbD0iIzExMTExMSIvPjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI5LjcsMTMzLjYpIHNjYWxlKDAuMDU0ODQsLTAuMDU0ODQpIj48cGF0aCBkPSJNOTQ1IDE0MDlIOTcyUTEyMzAgMTQwOSAxMzYyLjUgMTMxOS41UTE0OTUgMTIzMCAxNDk1IDEwNTVRMTQ5NSA5MzUgMTQyOC41IDg1Mi41UTEzNjIgNzcwIDEyMjYgNzQxUTEzOTcgNzIxIDE0ODYuNSA2MzMuNVExNTc2IDU0NiAxNTc2IDQwMlExNTc2IDIxMCAxNDMyLjAgMTA1LjBRMTI4OCAwIDEwMzIgMEg5NDhWLTI0MEg3NTBWMEg2MjZWLTI0MEg0MTlWMEgxMzdWMjA3SDMyN1YxMjE2SDEzN1YxNDA5SDQxNlYxNjM5SDYxOVYxNDA5SDc0M1YxNjM5SDk0NVpNMTE5OCAxMDE1UTExOTggMTExMCAxMTM3LjUgMTE1MC4wUTEwNzcgMTE5MCA5NTggMTE5MEg2MjJWODQxSDk2MFExMDg1IDg0MSAxMTQxLjUgODg0LjVRMTE5OCA5MjggMTE5OCAxMDE1Wk0xMjgwIDQyNVExMjgwIDYyMyA5OTYgNjIzSDYyMlYyMTlIMTAwN1ExMTQ5IDIxOSAxMjE0LjUgMjcwLjVRMTI4MCAzMjIgMTI4MCA0MjVaIiBmaWxsPSIjMTExMTExIi8+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MjkuMiwxMzMuNikgc2NhbGUoMC4wNTE3NiwtMC4wNTE3NikiPjxwYXRoIGQ9Ik0xMDk0IDI3Mkg0OTJMMzk3IDBIMTBMNTYzIDE0OTNIMTAyMkwxNTc1IDBIMTE4OFpNNTg4IDU0OUg5OTdMNzkzIDExNDNaIiBmaWxsPSIjMTExMTExIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYxMS4yLDEzMy42KSBzY2FsZSgwLjA1MTc2LC0wLjA1MTc2KSI+PHBhdGggZD0iTTE4OCAxNDkzSDU3M1YyOTFIMTI0OVYwSDE4OFoiIGZpbGw9IiMxMTExMTEiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjc4LjgsMTMzLjYpIHNjYWxlKDAuMDUxNzYsLTAuMDUxNzYpIj48cGF0aCBkPSJNMTg4IDE0OTNINTczVjBIMTg4WiIgZmlsbD0iIzExMTExMSIvPjwvZz4KPC9zdmc+" alt="Plan Bali" width="754" height="190" />
+          <button class="anim-btn" id="focusExit" type="button" data-i18n="exitFocus">Keluar mode fokus</button>
+        </div>
         <div class="chart-head">
           <div>
             <h2 style="font-size:17px" data-i18n="chartTitle">Nilai portofolio vs modal masuk</h2>
-            <p class="hint" style="margin:2px 0 0" id="chartSub">Garis putus-putus adalah total modal yang sudah masuk.</p>
+            <p class="hint" style="margin:2px 0 0" id="chartSub">Garis utuh adalah DCA, garis putus-putus berwarna adalah lump sum dengan total modal yang sama, garis titik abu-abu adalah modal masuk.</p>
           </div>
-          <div class="seg" id="scaleSeg" role="group" aria-label="Skala grafik" data-i18n-aria="scaleAria" style="min-width:170px">
-            <button type="button" data-v="linear" aria-pressed="true">Linear</button>
-            <button type="button" data-v="log" aria-pressed="false">Log</button>
+          <div class="chart-tools">
+            <button class="chip" id="lumpToggle" type="button" aria-pressed="true" data-i18n="lumpToggle">Bandingkan lump sum</button>
+            <div class="seg" id="scaleSeg" role="group" aria-label="Skala grafik" data-i18n-aria="scaleAria" style="min-width:170px">
+              <button type="button" data-v="linear" aria-pressed="true">Linear</button>
+              <button type="button" data-v="log" aria-pressed="false">Log</button>
+            </div>
           </div>
+        </div>
+        <div class="anim-bar" id="animBar">
+          <button class="anim-btn play" id="animPlay" type="button"></button>
+          <button class="anim-btn" id="animReplay" type="button"></button>
+          <div>
+            <div class="anim-date" id="animDate">—</div>
+            <div class="anim-invested" id="animInvested"></div>
+          </div>
+          <input class="anim-scrub" id="animScrub" type="range" min="0" max="1000" step="1" value="1000"
+            aria-label="Geser waktu animasi" data-i18n-aria="scrubAria" />
+          <div class="seg speed-seg" id="speedSeg" role="group" aria-label="Kecepatan animasi" data-i18n-aria="speedAria">
+            <button type="button" data-v="0.5" aria-pressed="false">0,5×</button>
+            <button type="button" data-v="1" aria-pressed="true">1×</button>
+            <button type="button" data-v="2" aria-pressed="false">2×</button>
+            <button type="button" data-v="4" aria-pressed="false">4×</button>
+          </div>
+          <button class="anim-btn" id="focusToggle" type="button" data-i18n="enterFocus">Mode fokus</button>
         </div>
         <div class="chart-box" id="chartBox">
           <div class="tooltip" id="chartTip"></div>
+          <div id="endLabels"></div>
         </div>
         <div class="legend" id="chartLegend"></div>
+        <p class="hint lump-hint" style="margin:10px 0 0" data-i18n="lumpHint">Lump sum membeli sekaligus di tanggal mulai dengan total modal yang sama persis seperti total DCA pada rentang ini, fee yang sama. Tekan Play untuk memutar balapannya, mode fokus membuat grafik bersih untuk rekaman layar vertikal maupun horizontal.</p>
       </div></section>
 
       <section class="card hidden" id="swfCard"><div class="pad">
@@ -441,11 +516,12 @@
       <li data-i18n="method3">Semua aset dikonversi ke mata uang pilihan memakai kurs pada tanggalnya masing-masing, jadi perbandingan antarnegara adil. Pembelian terjadwal di hari libur pasar dieksekusi di harga penutupan berikutnya yang tersedia, maksimal 10 hari sesudahnya.</li>
       <li data-i18n="method4">XIRR adalah return tahunan tertimbang uang, memperhitungkan kapan tiap pembelian dan penarikan terjadi. Drawdown adalah penurunan harga terbesar dari puncak ke lembah di dalam rentang simulasi.</li>
       <li data-i18n="method5">Proyeksi adalah garis mulus dengan return tetap per tahun. CAGR historis 10 tahun Bitcoin sangat tinggi karena dekade pertamanya, angka proyeksinya cerminan masa lalu dan hampir pasti tidak terulang persis.</li>
+      <li data-i18n="method6">Seri lump sum memakai total modal yang sama persis seperti total DCA pada rentang terpilih, dibeli sekaligus di tanggal mulai (atau harga pertama yang tersedia sesudahnya) dengan fee yang sama, lalu nilainya mengikuti harga aset. Penarikan retirement tidak diterapkan ke seri lump sum.</li>
     </ul>
     <div class="disclaimer" data-i18n-html="disclaimer"><strong>Catatan:</strong> alat ini untuk edukasi dan perencanaan, hasil masa lalu tidak menjamin masa depan, dan ini bukan nasihat keuangan. Periksa kembali angka pentingnya sebelum mengambil keputusan, percayalah hanya pada yang bisa dicek.</div>
   </section>
 
-  <footer>DCA Bitcoin Checker · Plan Bali</footer>
+  <footer><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NTQiIGhlaWdodD0iMTkwIiB2aWV3Qm94PSIwIDAgNzU0IDE5MCI+CjxyZWN0IHg9IjM5My43IiB5PSIyNiIgd2lkdGg9IjM2MC42IiBoZWlnaHQ9IjEzOCIgcng9IjM0IiBmaWxsPSIjRkZDODAwIiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAsMTMzLjYpIHNjYWxlKDAuMDU5NTcsLTAuMDU5NTcpIj48cGF0aCBkPSJNMTg4IDE0OTNIODI3UTExMTIgMTQ5MyAxMjY0LjUgMTM2Ni41UTE0MTcgMTI0MCAxNDE3IDEwMDZRMTQxNyA3NzEgMTI2NC41IDY0NC41UTExMTIgNTE4IDgyNyA1MThINTczVjBIMTg4Wk01NzMgMTIxNFY3OTdINzg2UTg5OCA3OTcgOTU5LjAgODUxLjVRMTAyMCA5MDYgMTAyMCAxMDA2UTEwMjAgMTEwNiA5NTkuMCAxMTYwLjBRODk4IDEyMTQgNzg2IDEyMTRaIiBmaWxsPSIjMTExMTExIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg5LjQsMTMzLjYpIHNjYWxlKDAuMDU5NTcsLTAuMDU5NTcpIj48cGF0aCBkPSJNMTg4IDE0OTNINTczVjI5MUgxMjQ5VjBIMTg4WiIgZmlsbD0iIzExMTExMSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjcuMiwxMzMuNikgc2NhbGUoMC4wNTk1NywtMC4wNTk1NykiPjxwYXRoIGQ9Ik0xMDk0IDI3Mkg0OTJMMzk3IDBIMTBMNTYzIDE0OTNIMTAyMkwxNTc1IDBIMTE4OFpNNTg4IDU0OUg5OTdMNzkzIDExNDNaIiBmaWxsPSIjMTExMTExIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2MS42LDEzMy42KSBzY2FsZSgwLjA1OTU3LC0wLjA1OTU3KSI+PHBhdGggZD0iTTE4OCAxNDkzSDYxOEwxMTYxIDQ2OVYxNDkzSDE1MjZWMEgxMDk2TDU1MyAxMDI0VjBIMTg4WiIgZmlsbD0iIzExMTExMSIvPjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI5LjcsMTMzLjYpIHNjYWxlKDAuMDU0ODQsLTAuMDU0ODQpIj48cGF0aCBkPSJNOTQ1IDE0MDlIOTcyUTEyMzAgMTQwOSAxMzYyLjUgMTMxOS41UTE0OTUgMTIzMCAxNDk1IDEwNTVRMTQ5NSA5MzUgMTQyOC41IDg1Mi41UTEzNjIgNzcwIDEyMjYgNzQxUTEzOTcgNzIxIDE0ODYuNSA2MzMuNVExNTc2IDU0NiAxNTc2IDQwMlExNTc2IDIxMCAxNDMyLjAgMTA1LjBRMTI4OCAwIDEwMzIgMEg5NDhWLTI0MEg3NTBWMEg2MjZWLTI0MEg0MTlWMEgxMzdWMjA3SDMyN1YxMjE2SDEzN1YxNDA5SDQxNlYxNjM5SDYxOVYxNDA5SDc0M1YxNjM5SDk0NVpNMTE5OCAxMDE1UTExOTggMTExMCAxMTM3LjUgMTE1MC4wUTEwNzcgMTE5MCA5NTggMTE5MEg2MjJWODQxSDk2MFExMDg1IDg0MSAxMTQxLjUgODg0LjVRMTE5OCA5MjggMTE5OCAxMDE1Wk0xMjgwIDQyNVExMjgwIDYyMyA5OTYgNjIzSDYyMlYyMTlIMTAwN1ExMTQ5IDIxOSAxMjE0LjUgMjcwLjVRMTI4MCAzMjIgMTI4MCA0MjVaIiBmaWxsPSIjMTExMTExIi8+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MjkuMiwxMzMuNikgc2NhbGUoMC4wNTE3NiwtMC4wNTE3NikiPjxwYXRoIGQ9Ik0xMDk0IDI3Mkg0OTJMMzk3IDBIMTBMNTYzIDE0OTNIMTAyMkwxNTc1IDBIMTE4OFpNNTg4IDU0OUg5OTdMNzkzIDExNDNaIiBmaWxsPSIjMTExMTExIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYxMS4yLDEzMy42KSBzY2FsZSgwLjA1MTc2LC0wLjA1MTc2KSI+PHBhdGggZD0iTTE4OCAxNDkzSDU3M1YyOTFIMTI0OVYwSDE4OFoiIGZpbGw9IiMxMTExMTEiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjc4LjgsMTMzLjYpIHNjYWxlKDAuMDUxNzYsLTAuMDUxNzYpIj48cGF0aCBkPSJNMTg4IDE0OTNINTczVjBIMTg4WiIgZmlsbD0iIzExMTExMSIvPjwvZz4KPC9zdmc+" alt="Plan Bali" width="754" height="190" /><span>DCA Bitcoin Checker · @plan.bali</span></footer>
 </div>
 <script>
 "use strict";
@@ -545,13 +621,29 @@ var STR = {
     "Historical CAGR is calculated from the last 10 years of each asset's data in the chosen currency. Assets with under 10 years of data use their full history, data under 1 year uses a 10% per year fallback. Entering a manual number applies that percentage to every asset."],
 
   chartTitle:["Nilai portofolio vs modal masuk","Portfolio value vs money invested"],
-  chartSubDefault:["Garis putus-putus adalah total modal yang sudah masuk.",
-    "The dashed line is the total money invested so far."],
-  chartSubProj:["Area berbayang adalah proyeksi dengan asumsi pertumbuhan, garis putus-putus adalah modal masuk.",
-    "The shaded area is the projection under the growth assumption, the dashed line is money invested."],
+  chartSubDefault:["Garis utuh adalah DCA, garis putus-putus berwarna adalah lump sum dengan total modal yang sama, garis titik abu-abu adalah modal masuk.",
+    "Solid lines are DCA, colored dashed lines are lump sum with the same total money, the grey dotted line is money invested."],
+  chartSubProj:["Area berbayang adalah proyeksi dengan asumsi pertumbuhan. Garis utuh DCA, putus-putus berwarna lump sum, titik abu-abu modal masuk.",
+    "The shaded area is the projection under the growth assumption. Solid is DCA, colored dashed is lump sum, grey dotted is money invested."],
+  chartSubNoLump:["Garis utuh adalah DCA, garis titik abu-abu adalah total modal yang sudah masuk.",
+    "Solid lines are DCA, the grey dotted line is the total money invested so far."],
   scaleAria:["Skala grafik","Chart scale"],
   chartAria:["Grafik nilai portofolio per aset","Portfolio value chart by asset"],
   projectionLabel:["proyeksi","projection"],
+  lumpToggle:["Bandingkan lump sum","Compare lump sum"],
+  lumpSum:["Lump sum","Lump sum"],
+  dcaShort:["DCA","DCA"],
+  lumpFinal:["Nilai lump sum (modal sama)","Lump sum value (same money)"],
+  lumpHint:["Lump sum membeli sekaligus di tanggal mulai dengan total modal yang sama persis seperti total DCA pada rentang ini, fee yang sama. Tekan Play untuk memutar balapannya, mode fokus membuat grafik bersih untuk rekaman layar vertikal maupun horizontal.",
+    "Lump sum buys all at once on the start date with exactly the same total money as the DCA over this range, same fee. Press Play to run the race, focus mode makes the chart clean for vertical or horizontal screen recording."],
+  play:["Putar","Play"],
+  pause:["Jeda","Pause"],
+  replay:["Ulang","Replay"],
+  scrubAria:["Geser waktu animasi","Scrub animation time"],
+  speedAria:["Kecepatan animasi","Animation speed"],
+  enterFocus:["Mode fokus","Focus mode"],
+  exitFocus:["Keluar mode fokus","Exit focus mode"],
+  investedSoFar:["Modal masuk sampai tanggal ini: {v}","Money invested by this date: {v}"],
 
   swfTitle:["Persen penarikan yang sehat, hidup dari buah pohonnya",
     "Healthy withdrawal rate, living off the fruit of the tree"],
@@ -590,6 +682,8 @@ var STR = {
     "XIRR is the money-weighted annual return, accounting for when each buy and withdrawal happens. Drawdown is the largest peak-to-trough price drop within the simulation range."],
   method5:["Proyeksi adalah garis mulus dengan return tetap per tahun. CAGR historis 10 tahun Bitcoin sangat tinggi karena dekade pertamanya, angka proyeksinya cerminan masa lalu dan hampir pasti tidak terulang persis.",
     "The projection is a smooth line at a fixed return per year. Bitcoin's 10-year historical CAGR is very high because of its first decade, so its projection reflects the past and almost certainly will not repeat exactly."],
+  method6:["Seri lump sum memakai total modal yang sama persis seperti total DCA pada rentang terpilih, dibeli sekaligus di tanggal mulai (atau harga pertama yang tersedia sesudahnya) dengan fee yang sama, lalu nilainya mengikuti harga aset. Penarikan retirement tidak diterapkan ke seri lump sum.",
+    "The lump sum series uses exactly the same total money as the DCA over the chosen range, bought all at once on the start date (or the first available price after it) with the same fee, then its value follows the asset price. Retirement withdrawals are not applied to the lump sum series."],
   disclaimer:["<strong>Catatan:</strong> alat ini untuk edukasi dan perencanaan, hasil masa lalu tidak menjamin masa depan, dan ini bukan nasihat keuangan. Periksa kembali angka pentingnya sebelum mengambil keputusan, percayalah hanya pada yang bisa dicek.",
     "<strong>Note:</strong> this tool is for education and planning, past results do not guarantee the future, and this is not financial advice. Double-check the important numbers before deciding, trust only what you can verify."],
 
@@ -979,9 +1073,11 @@ var ui = {
   withdrawEnabled:false, withdrawStartMode:"afterDca", withdrawStartISO:dayToISO(todayDay()),
   withdrawMode:"percent", withdrawPct:1, withdrawFixed:5000000, withdrawEveryMonths:1, continueDca:false,
   projectionEnabled:false, projectionReturnPct:null, projectionYears:20,
-  logScale:false
+  logScale:false, showLump:true
 };
 var retireSymbol=null, yearlySymbol=null, lastResults=[], lastParams=null;
+/* chart race animation (content mode) */
+var anim={playing:false,engaged:false,progress:1,speed:1,raf:null,lastTs:null,durationMs:14000};
 var convertedCache={};
 
 function $(id){ return document.getElementById(id); }
@@ -1066,8 +1162,20 @@ function computeResults(){
       withdrawEveryMonths:ui.withdrawEveryMonths,continueDca:ui.continueDca,
       projectionEnabled:ui.projectionEnabled,projectionReturnPct:growth,projectionYears:ui.projectionYears};
     var r=simulate(pts,p);
+    /* lump sum twin: same total money as the DCA, bought once at the start */
+    var ptsP=withProjection(pts,p);
+    var buyHit=priceOnOrAfter(ptsP,startDay,10);
+    var buyDay=buyHit?buyHit[0]:startDay;
+    var buyPrice=buyHit?buyHit[1]:priceOnOrBefore(ptsP,startDay);
+    var lumpUnits=(buyPrice&&buyPrice>0)? (r.invested*(1-ui.feePct/100))/buyPrice : 0;
+    var lumpTimeline=r.timeline.map(function(tp){
+      var pr=tp.day>=buyDay? priceOnOrBefore(ptsP,tp.day) : null;
+      return {day:tp.day,value:pr?lumpUnits*pr:0};
+    });
+    var lumpFinal=lumpTimeline.length?lumpTimeline[lumpTimeline.length-1].value:0;
     var s=decodeSeries(symbol);
-    return {symbol:symbol,asset:ASSETS[symbol],result:r,cagr:cagr,growth:growth,live:!!(s&&s.live)};
+    return {symbol:symbol,asset:ASSETS[symbol],result:r,cagr:cagr,growth:growth,live:!!(s&&s.live),
+      lumpTimeline:lumpTimeline,lumpFinal:lumpFinal,lumpBuyDay:buyDay};
   });
   if(!retireSymbol||ui.selected.indexOf(retireSymbol)<0) retireSymbol=ui.selected[0]||null;
   if(!yearlySymbol||ui.selected.indexOf(yearlySymbol)<0) yearlySymbol=ui.selected[0]||null;
@@ -1080,6 +1188,7 @@ function renderCards(){
     var profitCls=r.profit>=0?"pos":"neg";
     var rows="";
     rows+="<dt>"+t("invested")+"</dt><dd>"+fmtMoney(r.invested,base)+"</dd>";
+    if(ui.showLump) rows+="<dt>"+t("lumpFinal")+"</dt><dd>"+fmtMoney(x.lumpFinal,base)+"</dd>";
     if(ui.withdrawEnabled) rows+="<dt>"+t("totalWithdrawn")+"</dt><dd>"+fmtMoney(r.withdrawn,base)+"</dd>";
     rows+="<dt>"+t("profit")+"</dt><dd class=\""+profitCls+"\">"+fmtMoney(r.profit,base)+"</dd>";
     rows+="<dt>ROI</dt><dd class=\""+profitCls+"\">"+fmtPct(r.roiPct)+"</dd>";
@@ -1111,26 +1220,68 @@ function renderCards(){
   $("resultCards").innerHTML=html||"<section class=\"card\"><div class=\"pad\">"+t("pickOneAsset")+"</div></section>";
 }
 
-/* ---------- render: chart ---------- */
+/* ---------- render: chart (with race animation) ---------- */
 var chartGeom=null;
+var ICON_PLAY='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+var ICON_PAUSE='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="1"/></svg>';
+var ICON_REPLAY='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.7 1.8v3h-3" fill="none"/></svg>';
+function interpAt(timeline,day,key){
+  if(!timeline.length) return 0;
+  if(day<=timeline[0].day) return timeline[0][key]||0;
+  for(var i=1;i<timeline.length;i++){
+    if(day<=timeline[i].day){
+      var a=timeline[i-1],b=timeline[i],span=b.day-a.day;
+      if(span<=0) return b[key]||0;
+      var f=(day-a.day)/span;
+      return (a[key]||0)+((b[key]||0)-(a[key]||0))*f;
+    }
+  }
+  return timeline[timeline.length-1][key]||0;
+}
+function updateAnimReadout(cutoffDay,invTimeline){
+  var dateEl=$("animDate"),invEl=$("animInvested"),scrub=$("animScrub");
+  if(dateEl) dateEl.textContent=fmtDate(Math.round(cutoffDay));
+  if(invEl) invEl.textContent=invTimeline? t("investedSoFar",{v:fmtMoneyCompact(interpAt(invTimeline,cutoffDay,"invested"),ui.base)}) : "";
+  if(scrub&&document.activeElement!==scrub) scrub.value=Math.round(anim.progress*1000);
+  var playBtn=$("animPlay"),state=(anim.playing?"pause":"play")+"|"+LANG;
+  if(playBtn&&playBtn.dataset.state!==state){
+    playBtn.dataset.state=state;
+    playBtn.innerHTML=(anim.playing?ICON_PAUSE:ICON_PLAY)+"<span>"+t(anim.playing?"pause":"play")+"</span>";
+    playBtn.setAttribute("aria-label",t(anim.playing?"pause":"play"));
+  }
+  var replayBtn=$("animReplay");
+  if(replayBtn&&replayBtn.dataset.state!==LANG){
+    replayBtn.dataset.state=LANG;
+    replayBtn.innerHTML=ICON_REPLAY+"<span>"+t("replay")+"</span>";
+    replayBtn.setAttribute("aria-label",t("replay"));
+  }
+}
 function renderChart(){
-  var box=$("chartBox"), tip=$("chartTip");
+  var box=$("chartBox"), tip=$("chartTip"), labelsHost=$("endLabels");
   var old=box.querySelector("svg"); if(old) old.remove();
   var legend=$("chartLegend");
-  if(!lastResults.length){ legend.innerHTML=""; return; }
-  var W=box.clientWidth||800, H=W<560?260:340;
-  var mL=68,mR=12,mT=14,mB=28, iw=W-mL-mR, ih=H-mT-mB;
+  if(!lastResults.length){ legend.innerHTML=""; labelsHost.innerHTML=""; updateAnimReadout(todayDay(),null); return; }
+  var focus=$("chartCard").classList.contains("focus-mode");
+  var W=box.clientWidth||800;
+  var H=focus? Math.max(300,Math.min(920,window.innerHeight-(W<680?370:300))) : (W<560?(anim.engaged?400:270):350);
+  var labelsActive=anim.engaged;
+  var mL=68,mR=labelsActive?(W<560?134:190):12,mT=14,mB=28, iw=Math.max(80,W-mL-mR), ih=H-mT-mB;
   var xMin=Infinity,xMax=-Infinity,yMax=0,yMinPos=Infinity;
   lastResults.forEach(function(x){
-    x.result.timeline.forEach(function(t){
-      if(t.day<xMin)xMin=t.day; if(t.day>xMax)xMax=t.day;
-      var v=Math.max(t.value,t.invested);
+    x.result.timeline.forEach(function(tp){
+      if(tp.day<xMin)xMin=tp.day; if(tp.day>xMax)xMax=tp.day;
+      var v=Math.max(tp.value,tp.invested);
       if(v>yMax)yMax=v;
-      if(t.value>0&&t.value<yMinPos)yMinPos=t.value;
+      if(tp.value>0&&tp.value<yMinPos)yMinPos=tp.value;
+    });
+    if(ui.showLump) x.lumpTimeline.forEach(function(tp){
+      if(tp.value>yMax)yMax=tp.value;
+      if(tp.value>0&&tp.value<yMinPos)yMinPos=tp.value;
     });
   });
   if(!isFinite(xMin)||xMax<=xMin){ xMax=xMin+1; }
   if(yMax<=0) yMax=1;
+  var cutoff=xMin+anim.progress*(xMax-xMin);
   var log=ui.logScale;
   var yLo=log?Math.max(1,Math.pow(10,Math.floor(Math.log10(Math.max(1,yMinPos))))):0;
   var yHi=log?Math.pow(10,Math.ceil(Math.log10(yMax))):yMax*1.05;
@@ -1172,42 +1323,55 @@ function renderChart(){
     if(d<xMin||d>xMax) continue;
     el("text",{x:X(d),y:H-8,"text-anchor":"middle","font-size":"11.5",fill:"var(--muted)","font-weight":"600"},String(yr));
   }
-  /* invested dashed line (asset with most modal masuk) */
   var invSrc=lastResults.slice().sort(function(a,b){return b.result.invested-a.result.invested;})[0];
-  function pathFor(timeline,key){
+  function pathPartial(timeline,key){
     var d="",started=false;
-    timeline.forEach(function(t){
-      var v=t[key]; if(log&&v<=0) return;
-      d+=(started?"L":"M")+X(t.day).toFixed(1)+" "+Y(v).toFixed(1)+" ";
+    for(var i=0;i<timeline.length;i++){
+      var tp=timeline[i];
+      if(tp.day>cutoff) break;
+      var v=tp[key]; if(log&&v<=0) continue;
+      d+=(started?"L":"M")+X(tp.day).toFixed(1)+" "+Y(v).toFixed(1)+" ";
       started=true;
-    });
+    }
+    var cv=interpAt(timeline,cutoff,key);
+    if(!(log&&cv<=0)){
+      d+=(started?"L":"M")+X(cutoff).toFixed(1)+" "+Y(cv).toFixed(1)+" ";
+    }
     return d;
   }
-  el("path",{d:pathFor(invSrc.result.timeline,"invested"),fill:"none",stroke:"var(--muted)","stroke-width":"1.8","stroke-dasharray":"6 5",opacity:"0.85"});
-  lastResults.forEach(function(x){
-    el("path",{d:pathFor(x.result.timeline,"value"),fill:"none",stroke:x.asset.color,"stroke-width":"2.6","stroke-linejoin":"round","stroke-linecap":"round"});
+  /* invested: grey dotted */
+  el("path",{d:pathPartial(invSrc.result.timeline,"invested"),fill:"none",stroke:"var(--muted)","stroke-width":"1.8","stroke-dasharray":"2 5","stroke-linecap":"round",opacity:"0.9"});
+  /* lump sum: colored dashed, under the DCA line */
+  if(ui.showLump) lastResults.forEach(function(x){
+    el("path",{d:pathPartial(x.lumpTimeline,"value"),fill:"none",stroke:x.asset.color,"stroke-width":"2.2","stroke-dasharray":"7 5","stroke-linejoin":"round","stroke-linecap":"round",opacity:"0.92"});
   });
+  /* DCA: solid */
+  lastResults.forEach(function(x){
+    el("path",{d:pathPartial(x.result.timeline,"value"),fill:"none",stroke:x.asset.color,"stroke-width":"2.8","stroke-linejoin":"round","stroke-linecap":"round"});
+  });
+  if(labelsActive){
+    el("line",{x1:X(cutoff),x2:X(cutoff),y1:mT,y2:mT+ih,stroke:"var(--muted)","stroke-width":"1",opacity:"0.45"});
+    lastResults.forEach(function(x){
+      el("circle",{cx:X(cutoff),cy:Y(interpAt(x.result.timeline,cutoff,"value")),r:"4.5",fill:x.asset.color,stroke:"var(--panel)","stroke-width":"1.8"});
+      if(ui.showLump) el("circle",{cx:X(cutoff),cy:Y(interpAt(x.lumpTimeline,cutoff,"value")),r:"3.6",fill:"var(--panel)",stroke:x.asset.color,"stroke-width":"2.2"});
+    });
+  }
   var guide=el("line",{x1:0,x2:0,y1:mT,y2:mT+ih,stroke:"var(--muted)","stroke-width":"1",opacity:"0"});
   var overlay=el("rect",{x:mL,y:mT,width:iw,height:ih,fill:"transparent"});
   box.insertBefore(svg,tip);
   chartGeom={X:X,xMin:xMin,xMax:xMax,mL:mL,iw:iw,W:W};
-  function nearest(timeline,day){
-    var best=null,bd=Infinity;
-    for(var i=0;i<timeline.length;i++){ var dd=Math.abs(timeline[i].day-day); if(dd<bd){bd=dd;best=timeline[i];} }
-    return best;
-  }
   function onMove(evt){
     var rect=svg.getBoundingClientRect();
     var px=(evt.clientX-rect.left)*(W/rect.width);
     if(px<mL||px>mL+iw){ tip.style.opacity="0"; guide.setAttribute("opacity","0"); return; }
-    var day=Math.round(xMin+(px-mL)/iw*(xMax-xMin));
+    var day=Math.min(cutoff,Math.round(xMin+(px-mL)/iw*(xMax-xMin)));
     guide.setAttribute("x1",px); guide.setAttribute("x2",px); guide.setAttribute("opacity","0.6");
-    var rows=lastResults.map(function(x){
-      var t=nearest(x.result.timeline,day);
-      return "<div class=\"tt-row\"><span><i style=\"display:inline-block;width:9px;height:9px;border-radius:50%;background:"+x.asset.color+";margin-right:6px\"></i>"+esc(assetLabel(x.asset))+"</span><strong>"+fmtMoneyCompact(t?t.value:0,ui.base)+"</strong></div>";
-    }).join("");
-    var inv=nearest(invSrc.result.timeline,day);
-    rows+="<div class=\"tt-row\"><span>"+t("invested")+"</span><strong>"+fmtMoneyCompact(inv?inv.invested:0,ui.base)+"</strong></div>";
+    var rows="";
+    lastResults.forEach(function(x){
+      rows+="<div class=\"tt-row\"><span><i style=\"display:inline-block;width:9px;height:9px;border-radius:50%;background:"+x.asset.color+";margin-right:6px\"></i>"+esc(assetLabel(x.asset))+" "+t("dcaShort")+"</span><strong>"+fmtMoneyCompact(interpAt(x.result.timeline,day,"value"),ui.base)+"</strong></div>";
+      if(ui.showLump) rows+="<div class=\"tt-row\"><span style=\"padding-left:15px\">"+t("lumpSum")+"</span><strong>"+fmtMoneyCompact(interpAt(x.lumpTimeline,day,"value"),ui.base)+"</strong></div>";
+    });
+    rows+="<div class=\"tt-row\"><span>"+t("invested")+"</span><strong>"+fmtMoneyCompact(interpAt(invSrc.result.timeline,day,"invested"),ui.base)+"</strong></div>";
     tip.innerHTML="<div class=\"tt-date\">"+fmtDate(day)+"</div>"+rows;
     tip.style.opacity="1";
     var tw=tip.offsetWidth;
@@ -1219,10 +1383,90 @@ function renderChart(){
   overlay.addEventListener("pointerdown",onMove);
   overlay.addEventListener("pointerleave",function(){ tip.style.opacity="0"; guide.setAttribute("opacity","0"); });
 
-  legend.innerHTML=lastResults.map(function(x){
-    return "<span><i style=\"background:"+x.asset.color+"\"></i>"+esc(assetLabel(x.asset))+"</span>";
-  }).join("")+"<span><i style=\"background:repeating-linear-gradient(90deg,var(--muted) 0 6px,transparent 6px 11px)\"></i>"+t("invested")+"</span>";
-  $("chartSub").textContent=t(ui.projectionEnabled?"chartSubProj":"chartSubDefault");
+  /* legend (rebuilt only when its content changes, not every animation frame) */
+  var sig=LANG+"|"+ui.showLump+"|"+ui.selected.join(",");
+  if(legend.dataset.sig!==sig){
+    legend.dataset.sig=sig;
+    var lh="";
+    lastResults.forEach(function(x){
+      lh+="<span><i style=\"background:"+x.asset.color+"\"></i>"+esc(assetLabel(x.asset))+" "+t("dcaShort")+"</span>";
+      if(ui.showLump) lh+="<span style=\"color:"+x.asset.color+"\"><i class=\"dash\"></i><span style=\"color:var(--ink)\">"+esc(assetLabel(x.asset))+" "+t("lumpSum")+"</span></span>";
+    });
+    lh+="<span><i class=\"dot\"></i>"+t("invested")+"</span>";
+    legend.innerHTML=lh;
+  }
+  $("chartSub").textContent=t(ui.projectionEnabled?"chartSubProj":(ui.showLump?"chartSubDefault":"chartSubNoLump"));
+
+  /* end-of-line value labels, following the race */
+  if(labelsActive){
+    var items=[];
+    lastResults.forEach(function(x){
+      var dv=interpAt(x.result.timeline,cutoff,"value");
+      items.push({y:Y(dv),color:x.asset.color,lump:false,
+        label:assetLabel(x.asset).split(" \u00b7 ")[0]+" "+t("dcaShort"),val:fmtMoneyCompact(dv,ui.base)});
+      if(ui.showLump){
+        var lv=interpAt(x.lumpTimeline,cutoff,"value");
+        items.push({y:Y(lv),color:x.asset.color,lump:true,
+          label:assetLabel(x.asset).split(" \u00b7 ")[0]+" "+t("lumpSum"),val:fmtMoneyCompact(lv,ui.base)});
+      }
+    });
+    var iv=interpAt(invSrc.result.timeline,cutoff,"invested");
+    items.push({y:Y(iv),color:"#8a8271",lump:true,label:t("invested"),val:fmtMoneyCompact(iv,ui.base)});
+    items.sort(function(a,b){return a.y-b.y;});
+    var gap=W<560?48:(focus?34:29), top=mT+12, bottom=mT+ih-4;
+    for(var i2=0;i2<items.length;i2++){
+      items[i2].y=Math.max(items[i2].y,top);
+      if(i2>0) items[i2].y=Math.max(items[i2].y,items[i2-1].y+gap);
+    }
+    for(var i3=items.length-1;i3>=0;i3--){
+      items[i3].y=Math.min(items[i3].y,bottom-(items.length-1-i3)*gap);
+    }
+    var leftPx=Math.min(X(cutoff)+11,W-(W<560?128:184));
+    labelsHost.innerHTML=items.map(function(it){
+      return "<span class=\"end-label"+(it.lump?" lump":"")+"\" style=\"--c:"+it.color+";left:"+leftPx.toFixed(0)+"px;top:"+it.y.toFixed(0)+"px\">"
+        +"<span class=\"dot\"></span><span class=\"txt\"><span class=\"nm\">"+esc(it.label)+"</span><span class=\"val\">"+esc(it.val)+"</span></span></span>";
+    }).join("");
+  } else {
+    labelsHost.innerHTML="";
+  }
+  updateAnimReadout(cutoff,invSrc.result.timeline);
+}
+
+/* ---------- animation controls ---------- */
+function animStep(ts){
+  if(!anim.playing) return;
+  if(anim.lastTs===null) anim.lastTs=ts;
+  var dt=ts-anim.lastTs; anim.lastTs=ts;
+  anim.progress+=dt*anim.speed/anim.durationMs;
+  if(anim.progress>=1){ anim.progress=1; anim.playing=false; renderChart(); return; }
+  renderChart();
+  anim.raf=requestAnimationFrame(animStep);
+}
+function animPlay(){
+  if(anim.progress>=1) anim.progress=0;
+  anim.engaged=true; anim.playing=true; anim.lastTs=null;
+  if(anim.raf) cancelAnimationFrame(anim.raf);
+  renderChart();
+  anim.raf=requestAnimationFrame(animStep);
+}
+function animPause(){
+  anim.playing=false;
+  if(anim.raf) cancelAnimationFrame(anim.raf);
+  renderChart();
+}
+function setFocusMode(on){
+  var card=$("chartCard");
+  card.classList.toggle("focus-mode",on);
+  if(on){
+    anim.engaged=true;
+    try{
+      var p=card.requestFullscreen&&card.requestFullscreen();
+      if(p&&p.catch) p.catch(function(){});
+    }catch(e){ /* sandboxed frame: CSS focus mode still applies */ }
+  } else {
+    try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+  }
+  setTimeout(renderChart,80);
 }
 
 /* ---------- render: SWF panel ---------- */
@@ -1423,6 +1667,8 @@ function applyLang(lang){
   notice("assetNotice",""); notice("customNotice","");
   setNumberLocale();
   buildAssetChips(); amountQuickChips(); buildMonthQuick(); buildWeekdayControls(); buildRangeQuick();
+  var sp=document.querySelector('#speedSeg button[data-v="0.5"]');
+  if(sp) sp.textContent=(LANG==="en"?"0.5×":"0,5×");
   syncMoneyInputs(); updateBtcPill(); renderAll();
   try{
     var url=new URL(location.href);
@@ -1545,6 +1791,38 @@ function bindControls(){
   });
 
   segBind("scaleSeg",function(v){ ui.logScale=(v==="log"); renderChart(); });
+
+  /* chart race animation + lump sum + focus mode */
+  $("animPlay").addEventListener("click",function(){ anim.playing?animPause():animPlay(); });
+  $("animReplay").addEventListener("click",function(){ anim.progress=0; animPlay(); });
+  $("animScrub").addEventListener("input",function(e){
+    anim.playing=false;
+    if(anim.raf) cancelAnimationFrame(anim.raf);
+    anim.engaged=true;
+    anim.progress=Math.min(1,Math.max(0,parseInt(e.target.value,10)/1000));
+    renderChart();
+  });
+  segBind("speedSeg",function(v){ anim.speed=parseFloat(v)||1; });
+  $("lumpToggle").addEventListener("click",function(){
+    ui.showLump=!ui.showLump;
+    $("lumpToggle").setAttribute("aria-pressed",String(ui.showLump));
+    renderAll();
+  });
+  $("focusToggle").addEventListener("click",function(){ setFocusMode(true); });
+  $("focusExit").addEventListener("click",function(){ setFocusMode(false); });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&$("chartCard").classList.contains("focus-mode")&&!document.fullscreenElement){
+      setFocusMode(false);
+    }
+  });
+  document.addEventListener("fullscreenchange",function(){
+    if(!document.fullscreenElement&&$("chartCard").classList.contains("focus-mode")&&anim.fsWasActive){
+      anim.fsWasActive=false;
+      $("chartCard").classList.remove("focus-mode");
+      setTimeout(renderChart,80);
+    }
+    if(document.fullscreenElement) anim.fsWasActive=true;
+  });
 
   document.addEventListener("click",function(e){
     var rt=e.target.closest("button[data-retire-tab]");
