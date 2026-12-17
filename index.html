@@ -282,13 +282,13 @@
         </div>
         <div class="field">
           <label for="amount" data-i18n="amountLabel">Nominal per beli</label>
-          <div class="input"><span class="pre" data-cur>Rp</span><input id="amount" type="text" inputmode="numeric" value="1.000.000" /></div>
+          <div class="input"><span class="pre" data-cur>Rp</span><input id="amount" type="text" inputmode="numeric" autocomplete="off" value="1.000.000" /></div>
           <div class="quick" id="amountQuick"></div>
         </div>
         <div class="row2">
           <div class="field">
             <label for="initial" data-i18n-html="initialLabel">Modal awal <span class="sub">(sekali di awal)</span></label>
-            <div class="input"><span class="pre" data-cur>Rp</span><input id="initial" type="text" inputmode="numeric" value="0" /></div>
+            <div class="input"><span class="pre" data-cur>Rp</span><input id="initial" type="text" inputmode="numeric" autocomplete="off" value="0" /></div>
           </div>
           <div class="field">
             <label for="fee" data-i18n="feeLabel">Fee per beli</label>
@@ -353,15 +353,15 @@
         <div class="row2">
           <div class="field" style="margin-top:4px">
             <label for="startDate" data-i18n="startDca">Mulai DCA</label>
-            <div class="input"><input id="startDate" type="date" value="2019-01-01" min="2010-07-18" /></div>
+            <div class="input"><input id="startDate" type="date" value="2019-01-01" min="2000-01-01" /></div>
           </div>
           <div class="field" style="margin-top:4px">
             <label for="endDate" data-i18n="endDca">Selesai DCA</label>
-            <div class="input"><input id="endDate" type="date" /></div>
+            <div class="input"><input id="endDate" type="date" min="2000-01-01" /></div>
           </div>
         </div>
         <div class="quick" id="rangeQuick"></div>
-        <p class="hint" style="margin:12px 0 0" data-i18n="rangeHint">Data Bitcoin mulai 18 Jul 2010. Aset yang datanya mulai lebih belakangan akan mulai membeli sejak data pertamanya, pembelian terjadwal sebelum itu terlewat dan dicatat di kartu hasil.</p>
+        <p class="hint" style="margin:12px 0 0" data-i18n="rangeHint">Tanggalnya fleksibel, bisa mundur sampai 2000, data terawal emas, indeks, dan saham. Bitcoin mulai 18 Jul 2010. Aset yang datanya mulai lebih belakangan akan mulai membeli sejak data pertamanya, pembelian terjadwal sebelum itu terlewat dan dicatat di kartu hasil.</p>
       </div></section>
 
       <section class="card"><div class="pad">
@@ -382,7 +382,7 @@
           </div>
           <div class="field hidden" id="withdrawDateField">
             <label for="withdrawDate" data-i18n="withdrawDateLabel">Tanggal mulai menarik</label>
-            <div class="input"><input id="withdrawDate" type="date" /></div>
+            <div class="input"><input id="withdrawDate" type="date" min="2000-01-01" /></div>
           </div>
           <div class="field">
             <label data-i18n="withdrawModeLabel">Cara menarik</label>
@@ -398,7 +398,7 @@
             </div>
             <div class="field hidden" id="withdrawFixedField">
               <label for="withdrawFixed" data-i18n="amountPerPeriod">Nominal per periode</label>
-              <div class="input"><span class="pre" data-cur>Rp</span><input id="withdrawFixed" type="text" inputmode="numeric" value="5.000.000" /></div>
+              <div class="input"><span class="pre" data-cur>Rp</span><input id="withdrawFixed" type="text" inputmode="numeric" autocomplete="off" value="5.000.000" /></div>
             </div>
             <div class="field">
               <label for="withdrawEvery" data-i18n="everyLabel">Setiap</label>
@@ -590,8 +590,8 @@ var STR = {
   step3Title:["<span class='step'>3</span>Rentang waktu","<span class='step'>3</span>Time range"],
   startDca:["Mulai DCA","Start DCA"],
   endDca:["Selesai DCA","End DCA"],
-  rangeHint:["Data Bitcoin mulai 18 Jul 2010. Aset yang datanya mulai lebih belakangan akan mulai membeli sejak data pertamanya, pembelian terjadwal sebelum itu terlewat dan dicatat di kartu hasil.",
-    "Bitcoin data starts Jul 18, 2010. Assets whose data starts later begin buying from their first data point, scheduled buys before that are skipped and noted on the result card."],
+  rangeHint:["Tanggalnya fleksibel, bisa mundur sampai 2000, data terawal emas, indeks, dan saham. Bitcoin mulai 18 Jul 2010. Aset yang datanya mulai lebih belakangan akan mulai membeli sejak data pertamanya, pembelian terjadwal sebelum itu terlewat dan dicatat di kartu hasil.",
+    "The dates are flexible, they can go back to 2000, the earliest gold, index, and stock data. Bitcoin starts Jul 18, 2010. Assets whose data starts later begin buying from their first data point, scheduled buys before that are skipped and noted on the result card."],
   range1Year:["1 tahun","1 year"],
   rangeYears:["{n} tahun","{n} years"],
   rangeBtc:["Sejak awal BTC (2010)","Since BTC began (2010)"],
@@ -679,8 +679,8 @@ var STR = {
     "Bitcoin prices from Jul 18, 2010 to Sep 16, 2014 from CoinMetrics (PriceUSD), after that Yahoo Finance. Gold, silver, country indices, stocks, and other crypto from Yahoo Finance, snapshot Dec 16, 2026, using closing prices adjusted for dividends and stock splits where available."],
   method2:["Harga crypto diperbarui langsung dari Binance (pasangan USDT) setiap halaman dibuka, menyambung data snapshot sampai hari ini. Kurs mata uang terbaru dari ExchangeRate-API. Emas, indeks, dan saham mengikuti tanggal snapshot di atas.",
     "Crypto prices update live from Binance (USDT pairs) every time the page opens, extending the snapshot data to today. Latest currency rates from ExchangeRate-API. Gold, indices, and stocks follow the snapshot date above."],
-  method3:["Semua aset dikonversi ke mata uang pilihan memakai kurs pada tanggalnya masing-masing, jadi perbandingan antarnegara adil. Pembelian terjadwal di hari libur pasar dieksekusi di harga penutupan berikutnya yang tersedia, maksimal 10 hari sesudahnya.",
-    "Every asset is converted into the chosen currency using the exchange rate on its own date, so cross-country comparison is fair. A scheduled buy on a market holiday executes at the next available closing price, at most 10 days later."],
+  method3:["Semua aset dikonversi ke mata uang pilihan memakai kurs pada tanggalnya masing-masing, jadi perbandingan antarnegara adil. Untuk tanggal sebelum data kurs rupiah mulai pada Jun 2001, dipakai kurs pertama yang tersedia. Pembelian terjadwal di hari libur pasar dieksekusi di harga penutupan berikutnya yang tersedia, maksimal 10 hari sesudahnya.",
+    "Every asset is converted into the chosen currency using the exchange rate on its own date, so cross-country comparison is fair. For dates before the rupiah exchange-rate data begins in Jun 2001, the first available rate is used. A scheduled buy on a market holiday executes at the next available closing price, at most 10 days later."],
   method4:["XIRR adalah return tahunan tertimbang uang, memperhitungkan kapan tiap pembelian dan penarikan terjadi. Drawdown adalah penurunan harga terbesar dari puncak ke lembah di dalam rentang simulasi.",
     "XIRR is the money-weighted annual return, accounting for when each buy and withdrawal happens. Drawdown is the largest peak-to-trough price drop within the simulation range."],
   method5:["Proyeksi adalah garis mulus dengan return tetap per tahun. CAGR historis 10 tahun Bitcoin sangat tinggi karena dekade pertamanya, angka proyeksinya cerminan masa lalu dan hampir pasti tidak terulang persis.",
@@ -949,7 +949,9 @@ function simulate(rawPoints, p){
   var scheduledWithdrawals=p.withdrawEnabled? withdrawalSchedule(p,withdrawStart,simEnd) : [];
 
   var events=[], skippedBuys=0;
-  if(p.initial>0) events.push({day:p.startDay,kind:"buy",amount:p.initial});
+  /* Modal awal ikut mulai di data pertama aset kalau tanggal mulai
+     sebelum datanya ada, supaya tidak hilang diam-diam. */
+  if(p.initial>0) events.push({day:(dataStartDay!==null&&p.startDay<dataStartDay)?dataStartDay:p.startDay,kind:"buy",amount:p.initial});
   scheduledBuys.forEach(function(d){
     if(dataStartDay!==null&&d<dataStartDay-10) skippedBuys++;
     events.push({day:d,kind:"buy",amount:p.amount});
@@ -1120,6 +1122,31 @@ function cagrWindowLabel(c){
 }
 function parseMoney(str){ var n=parseInt(String(str).replace(/[^\d]/g,""),10); return isNaN(n)?0:n; }
 function formatMoneyInput(el){ el.value=numFmt.format(parseMoney(el.value)); }
+/* Format pemisah ribuan langsung saat mengetik/menghapus, mengikuti bahasa
+   aktif (titik di ID, koma di EN). Kursor dijaga dengan menghitung digit
+   sebelum kursor, jadi tidak melompat saat pemisah bergeser. Kolom kosong
+   dibiarkan kosong selama mengetik (nilai 0), baru diisi 0 saat blur. */
+function liveFormatMoneyInput(el){
+  var caret=(typeof el.selectionStart==="number"&&el.selectionStart!==null)?el.selectionStart:el.value.length;
+  var digitsBefore=el.value.slice(0,caret).replace(/[^\d]/g,"").length;
+  var digits=el.value.replace(/[^\d]/g,"").slice(0,15);
+  if(!digits){ if(el.value!=="") el.value=""; return 0; }
+  var stripped=digits.replace(/^0+(?=\d)/,"");
+  var removed=digits.length-stripped.length;
+  var target=Math.max(0,Math.min(stripped.length,digitsBefore-removed));
+  var value=parseInt(stripped,10);
+  var formatted=numFmt.format(value);
+  if(el.value!==formatted){
+    el.value=formatted;
+    var pos=0,seen=0;
+    while(pos<formatted.length&&seen<target){
+      if(/\d/.test(formatted.charAt(pos))) seen++;
+      pos++;
+    }
+    try{ el.setSelectionRange(pos,pos); }catch(e){}
+  }
+  return value;
+}
 
 /* ---------- sustainable withdrawal ---------- */
 function sustainableRate(growthPct, balanceStart){
@@ -1168,6 +1195,9 @@ function computeResults(){
     /* lump sum twin: same total money as the DCA, bought once at the start */
     var ptsP=withProjection(pts,p);
     var buyHit=priceOnOrAfter(ptsP,startDay,10);
+    /* Tanggal mulai sebelum data aset ada (mis. 2000 untuk Bitcoin):
+       lump sum dibeli di harga pertama yang tersedia, bukan nol. */
+    if(!buyHit&&ptsP.length&&startDay<ptsP[0][0]) buyHit=ptsP[0];
     var buyDay=buyHit?buyHit[0]:startDay;
     var buyPrice=buyHit?buyHit[1]:priceOnOrBefore(ptsP,startDay);
     var lumpUnits=(buyPrice&&buyPrice>0)? (r.invested*(1-ui.feePct/100))/buyPrice : 0;
@@ -1724,7 +1754,7 @@ function bindControls(){
   ["amount","initial","withdrawFixed"].forEach(function(id){
     var el=$(id);
     el.addEventListener("input",function(){
-      ui[id==="amount"?"amount":id==="initial"?"initial":"withdrawFixed"]=parseMoney(el.value);
+      ui[id==="amount"?"amount":id==="initial"?"initial":"withdrawFixed"]=liveFormatMoneyInput(el);
       renderAll();
     });
     el.addEventListener("blur",function(){ formatMoneyInput(el); });
@@ -1758,8 +1788,16 @@ function bindControls(){
     renderAll();
   });
 
-  $("startDate").addEventListener("change",function(e){ ui.startISO=e.target.value; renderAll(); });
-  $("endDate").addEventListener("change",function(e){ ui.endISO=e.target.value; renderAll(); });
+  /* Tanggal kosong/tidak lengkap saat diedit manual tidak menggeser
+     simulasi, kolomnya dikembalikan ke tanggal yang sedang dipakai. */
+  function bindDate(id,key){
+    $(id).addEventListener("change",function(e){
+      if(!e.target.value){ e.target.value=ui[key]; return; }
+      ui[key]=e.target.value; renderAll();
+    });
+  }
+  bindDate("startDate","startISO");
+  bindDate("endDate","endISO");
   buildRangeQuick();
   $("rangeQuick").addEventListener("click",function(e){
     var b=e.target.closest("button[data-preset]"); if(!b) return;
@@ -1786,7 +1824,7 @@ function bindControls(){
     $("withdrawDateField").classList.toggle("hidden",v!=="date");
     renderAll();
   });
-  $("withdrawDate").addEventListener("change",function(e){ ui.withdrawStartISO=e.target.value; renderAll(); });
+  bindDate("withdrawDate","withdrawStartISO");
   segBind("withdrawModeSeg",function(v){
     ui.withdrawMode=v;
     $("withdrawPctField").classList.toggle("hidden",v!=="percent");
